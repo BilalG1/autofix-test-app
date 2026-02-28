@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoFix Test App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // AutoFix browser error capture script
+      (function () {
+        "use strict";
+        var ENDPOINT = "https://adept-turtle-951.convex.site/capture-error";
+        var seen = {};
+        function send(payload) {
+          var key = payload.message + "|" + (payload.source || "") + "|" + (payload.lineno || "");
+          if (seen[key]) return;
+          seen[key] = true;
+          payload.timestamp = Date.now();
+          payload.url = window.location.href;
+          payload.userAgent = navigator.userAgent;
+          try {
+            fetch(ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            }).catch(function () {});
+          } catch (_) {}
+        }
+        window.addEventListener("error", function (event) {
+          send({
+            message: event.message || "Unknown error",
+            source: event.filename || undefined,
+            lineno: event.lineno || undefined,
+            colno: event.colno || undefined,
+            stack: event.error && event.error.stack ? event.error.stack : undefined,
+          });
+        });
+        window.addEventListener("unhandledrejection", function (event) {
+          var reason = event.reason;
+          var message = "Unhandled Promise Rejection";
+          var stack;
+          if (reason instanceof Error) {
+            message = reason.message || message;
+            stack = reason.stack;
+          } else if (typeof reason === "string") {
+            message = reason;
+          } else {
+            try { message = JSON.stringify(reason); } catch (_) { message = String(reason); }
+          }
+          send({ message: message, stack: stack || undefined });
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
