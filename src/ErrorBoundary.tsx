@@ -23,6 +23,21 @@ class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     this.setState({ errorInfo });
     console.error("ErrorBoundary caught:", error, errorInfo);
+
+    // Forward the error to the capture endpoint so it gets reported
+    const payload = {
+      message: error.message || "Unknown error",
+      stack: error.stack || undefined,
+      source: errorInfo?.componentStack || undefined,
+      timestamp: Date.now(),
+      url: window.location.href,
+      userAgent: navigator.userAgent,
+    };
+    fetch("https://adept-turtle-951.convex.site/capture-error", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
   }
 
   handleReset = () => {
