@@ -56,38 +56,52 @@ class ErrorBoundary extends Component<Props, State> {
         style={{
           position: "fixed",
           inset: 0,
-          background: "linear-gradient(135deg, #1a0000, #2d0a0a, #1a0000)",
+          background: "#faf5f0",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           padding: 20,
           zIndex: 9999,
-          fontFamily: "system-ui, -apple-system, sans-serif",
+          fontFamily: "'Inter', -apple-system, sans-serif",
         }}
       >
         <div
           style={{
             maxWidth: 600,
             width: "100%",
-            background: "rgba(255,50,50,0.08)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            borderRadius: 16,
-            border: "1px solid rgba(255,80,80,0.3)",
-            boxShadow: "0 8px 32px rgba(200,0,0,0.3)",
+            background: "#ffffff",
+            borderRadius: 14,
+            border: "1px solid #e8c8b8",
+            boxShadow: "0 4px 24px rgba(210,93,71,0.08)",
             padding: "40px 36px",
             textAlign: "center",
           }}
         >
           {/* Warning icon */}
-          <div style={{ fontSize: 64, marginBottom: 16 }}>⚠️</div>
+          <div
+            style={{
+              fontSize: 48,
+              marginBottom: 16,
+              width: 72,
+              height: 72,
+              borderRadius: "50%",
+              background: "#fef0ec",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "0 auto 20px",
+              color: "#d45d47",
+            }}
+          >
+            !
+          </div>
 
           <h1
             style={{
               margin: "0 0 8px",
-              fontSize: 28,
-              fontWeight: 700,
-              color: "#ff6b6b",
+              fontSize: 24,
+              fontWeight: 600,
+              color: "#2d2a26",
             }}
           >
             Something went wrong
@@ -96,8 +110,8 @@ class ErrorBoundary extends Component<Props, State> {
           <p
             style={{
               margin: "0 0 24px",
-              fontSize: 15,
-              color: "rgba(255,180,180,0.7)",
+              fontSize: 14,
+              color: "#9b9590",
             }}
           >
             The application crashed due to an unhandled error.
@@ -107,8 +121,8 @@ class ErrorBoundary extends Component<Props, State> {
           {error && (
             <div
               style={{
-                background: "rgba(255,0,0,0.1)",
-                border: "1px solid rgba(255,80,80,0.3)",
+                background: "#fef0ec",
+                border: "1px solid #e8c8b8",
                 borderRadius: 8,
                 padding: "12px 16px",
                 marginBottom: 16,
@@ -118,7 +132,7 @@ class ErrorBoundary extends Component<Props, State> {
               <code
                 style={{
                   fontSize: 13,
-                  color: "#ff8a8a",
+                  color: "#d45d47",
                   fontFamily: "'SF Mono', Menlo, Consolas, monospace",
                   wordBreak: "break-word",
                 }}
@@ -132,18 +146,19 @@ class ErrorBoundary extends Component<Props, State> {
           {errorInfo?.componentStack && (
             <pre
               style={{
-                background: "rgba(0,0,0,0.3)",
+                background: "#f5f3f0",
                 borderRadius: 8,
                 padding: 16,
                 marginBottom: 24,
                 textAlign: "left",
                 fontSize: 11,
-                color: "rgba(255,150,150,0.6)",
+                color: "#9b9590",
                 fontFamily: "'SF Mono', Menlo, Consolas, monospace",
                 overflow: "auto",
                 maxHeight: 200,
                 whiteSpace: "pre-wrap",
                 wordBreak: "break-word",
+                border: "1px solid #e8e5e0",
               }}
             >
               {errorInfo.componentStack}
@@ -158,14 +173,15 @@ class ErrorBoundary extends Component<Props, State> {
               onClick={this.handleReset}
               style={{
                 padding: "12px 32px",
-                fontSize: 15,
+                fontSize: 14,
                 fontWeight: 600,
-                background: "linear-gradient(135deg, #e74c3c, #c0392b)",
+                background: "#c2785a",
                 border: "none",
                 borderRadius: 10,
                 color: "#fff",
                 cursor: "pointer",
                 transition: "opacity 0.15s",
+                fontFamily: "'Inter', -apple-system, sans-serif",
               }}
             >
               Try Again
@@ -175,14 +191,15 @@ class ErrorBoundary extends Component<Props, State> {
               onClick={() => window.location.reload()}
               style={{
                 padding: "12px 32px",
-                fontSize: 15,
+                fontSize: 14,
                 fontWeight: 600,
                 background: "transparent",
-                border: "1px solid rgba(255,80,80,0.3)",
+                border: "1px solid #e8c8b8",
                 borderRadius: 10,
-                color: "#ff8a8a",
+                color: "#c2785a",
                 cursor: "pointer",
                 transition: "opacity 0.15s",
+                fontFamily: "'Inter', -apple-system, sans-serif",
               }}
             >
               Reload Page

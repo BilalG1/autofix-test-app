@@ -35,7 +35,7 @@ function TodoItem({
         display: "flex",
         alignItems: "center",
         padding: "14px 16px",
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
+        borderBottom: "1px solid #e8e5e0",
         transition: "background 0.15s",
       }}
     >
@@ -47,10 +47,10 @@ function TodoItem({
           height: 28,
           borderRadius: "50%",
           border: todo.completed
-            ? "2px solid #9b59b6"
-            : "2px solid rgba(255,255,255,0.2)",
+            ? "2px solid #c2785a"
+            : "2px solid #c8c3bb",
           background: todo.completed
-            ? "linear-gradient(135deg, #667eea, #764ba2)"
+            ? "#c2785a"
             : "transparent",
           cursor: "pointer",
           display: "flex",
@@ -69,8 +69,8 @@ function TodoItem({
         style={{
           flex: 1,
           marginLeft: 14,
-          fontSize: 16,
-          color: todo.completed ? "rgba(255,255,255,0.35)" : "#e0e0e0",
+          fontSize: 15,
+          color: todo.completed ? "#b5b0a8" : "#2d2a26",
           textDecoration: todo.completed ? "line-through" : "none",
           transition: "color 0.15s",
         }}
@@ -83,8 +83,9 @@ function TodoItem({
               fontSize: 11,
               padding: "2px 8px",
               borderRadius: 10,
-              background: "rgba(155,89,182,0.25)",
-              color: "#c39bd3",
+              background: "rgba(194,120,90,0.12)",
+              color: "#c2785a",
+              fontWeight: 500,
             }}
           >
             {categoryLabel}
@@ -98,16 +99,16 @@ function TodoItem({
         style={{
           background: "none",
           border: "none",
-          color: "rgba(255,255,255,0.25)",
+          color: "#c8c3bb",
           fontSize: 22,
           cursor: "pointer",
           padding: "0 4px",
           lineHeight: 1,
           transition: "color 0.15s",
         }}
-        onMouseEnter={(e) => (e.currentTarget.style.color = "#e74c3c")}
+        onMouseEnter={(e) => (e.currentTarget.style.color = "#d45d47")}
         onMouseLeave={(e) =>
-          (e.currentTarget.style.color = "rgba(255,255,255,0.25)")
+          (e.currentTarget.style.color = "#c8c3bb")
         }
       >
         ×
@@ -180,13 +181,11 @@ function App() {
       <h1
         style={{
           textAlign: "center",
-          fontSize: 48,
-          fontWeight: 200,
-          letterSpacing: 8,
+          fontSize: 42,
+          fontWeight: 300,
+          letterSpacing: 6,
           margin: "0 0 30px",
-          background: "linear-gradient(135deg, #667eea, #764ba2)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
+          color: "#c2785a",
         }}
       >
         todos
@@ -195,12 +194,10 @@ function App() {
       {/* Card */}
       <div
         style={{
-          background: "rgba(255,255,255,0.06)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          borderRadius: 16,
-          border: "1px solid rgba(255,255,255,0.1)",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+          background: "#ffffff",
+          borderRadius: 14,
+          border: "1px solid #e8e5e0",
+          boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
           overflow: "hidden",
         }}
       >
@@ -208,7 +205,7 @@ function App() {
         <div
           style={{
             display: "flex",
-            borderBottom: "1px solid rgba(255,255,255,0.08)",
+            borderBottom: "1px solid #e8e5e0",
           }}
         >
           <input
@@ -221,25 +218,27 @@ function App() {
             style={{
               flex: 1,
               padding: "18px 20px",
-              fontSize: 16,
+              fontSize: 15,
               background: "transparent",
               border: "none",
               outline: "none",
-              color: "#e0e0e0",
+              color: "#2d2a26",
+              fontFamily: "'Inter', -apple-system, sans-serif",
             }}
           />
           <button
             onClick={addTodo}
             style={{
               padding: "0 24px",
-              fontSize: 14,
+              fontSize: 13,
               fontWeight: 600,
-              letterSpacing: 1,
-              background: "linear-gradient(135deg, #667eea, #764ba2)",
+              letterSpacing: 0.5,
+              background: "#c2785a",
               border: "none",
               color: "#fff",
               cursor: "pointer",
               transition: "opacity 0.15s",
+              fontFamily: "'Inter', -apple-system, sans-serif",
             }}
           >
             Add
@@ -253,8 +252,8 @@ function App() {
               style={{
                 padding: "40px 20px",
                 textAlign: "center",
-                color: "rgba(255,255,255,0.25)",
-                fontSize: 15,
+                color: "#b5b0a8",
+                fontSize: 14,
               }}
             >
               {todos.length === 0
@@ -284,9 +283,9 @@ function App() {
               alignItems: "center",
               justifyContent: "space-between",
               padding: "12px 16px",
-              fontSize: 13,
-              color: "rgba(255,255,255,0.35)",
-              borderTop: "1px solid rgba(255,255,255,0.06)",
+              fontSize: 12,
+              color: "#9b9590",
+              borderTop: "1px solid #e8e5e0",
             }}
           >
             <span>
@@ -301,16 +300,18 @@ function App() {
                   onClick={() => setFilter(f)}
                   style={{
                     padding: "4px 12px",
-                    fontSize: 13,
+                    fontSize: 12,
                     border: "none",
-                    borderRadius: 8,
+                    borderRadius: 6,
                     cursor: "pointer",
+                    fontWeight: filter === f ? 600 : 400,
                     background:
                       filter === f
-                        ? "linear-gradient(135deg, #667eea, #764ba2)"
+                        ? "#c2785a"
                         : "transparent",
-                    color: filter === f ? "#fff" : "rgba(255,255,255,0.4)",
+                    color: filter === f ? "#fff" : "#9b9590",
                     transition: "all 0.15s",
+                    fontFamily: "'Inter', -apple-system, sans-serif",
                   }}
                 >
                   {f.charAt(0).toUpperCase() + f.slice(1)}
@@ -324,15 +325,16 @@ function App() {
                 style={{
                   background: "none",
                   border: "none",
-                  color: "rgba(255,255,255,0.4)",
-                  fontSize: 13,
+                  color: "#9b9590",
+                  fontSize: 12,
                   cursor: "pointer",
                   padding: "4px 0",
                   transition: "color 0.15s",
+                  fontFamily: "'Inter', -apple-system, sans-serif",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#e74c3c")}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#d45d47")}
                 onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "rgba(255,255,255,0.4)")
+                  (e.currentTarget.style.color = "#9b9590")
                 }
               >
                 Clear Completed
