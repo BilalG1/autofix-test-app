@@ -163,11 +163,6 @@ function App() {
   const activeCount = todos.filter((t) => !t.completed).length;
   const hasCompleted = todos.some((t) => t.completed);
 
-  if (todos.length > 0) {
-    // todo: remove this, just for debugging
-    console.log(todos.length.someObject.test)
-  }
-
   return (
     <div
       style={{
